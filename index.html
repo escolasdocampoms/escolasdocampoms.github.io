@@ -1298,7 +1298,7 @@ function tabInicio() {
 }
 // ---------- Conteúdo cadastrado pelos agentes (Práticas, Produção, Ações, Agentes) ----------
 // Endereço do Apps Script (App da Web, termina em /exec). Vazio: o site mostra só o conteúdo inicial e a Área do agente fica desativada.
-const API_URL = '';
+const API_URL = 'https://script.google.com/macros/s/AKfycbyHRtA7VJpAt4hzp7W5plfiw1lQiiYkHzMXQqnwOrOdL0g-Q6S8ZHJMnfC2wtIEI867og/exec';
 const API_OK = /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(API_URL) || /^http:\/\/localhost/.test(API_URL);
 async function api(acao, dados) {
   const corpo = JSON.stringify(Object.assign({acao}, dados || {}));
