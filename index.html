@@ -364,7 +364,16 @@ a.ref-t:hover{text-decoration:underline;color:var(--green-dk)}
 .card.item.ag{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start}
 .card.item.ag h3{margin:2px 0 2px}
 .stackg{display:grid;gap:26px}
-.av{width:48px;height:48px;border-radius:50%;background:var(--green-dk);color:#fff;display:grid;place-items:center;font-weight:800}
+.av{width:64px;height:64px;border-radius:50%;flex:none;display:block}
+.av.foto{object-fit:cover;background:#fff;box-shadow:0 0 0 2px var(--green-lo)}
+.av.emb{object-fit:contain;background:var(--green-lo);padding:7px}
+.foto-box{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;align-items:center}
+.foto-box .av{grid-row:span 3}
+.foto-box small{font-weight:400;color:var(--muted)}
+.fld-foto{grid-column:1 / -1}
+.sr{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+label.btn{cursor:pointer;position:relative}
+label.btn:focus-within{outline:2px solid var(--green-dk);outline-offset:2px}
 .evs{display:grid;gap:10px}
 .ev{display:grid;grid-template-columns:4.5rem minmax(0,1fr);gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px}
 .ev h3{margin:6px 0 2px;font-size:1rem}
@@ -1331,6 +1340,8 @@ async function carregarPublicos(forcar) {
   if (['praticas', 'producao', 'acoes', 'agentes', 'inicio'].includes(st.tab)) render();
 }
 const itensDe = (tipo) => CONT.itens.filter((i) => i.tipo === tipo);
+const EMBLEMA = 'data:image/webp;base64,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';  // figura do Novo Pronacampo, usada quando o agente não envia foto
+const fotoOk = (f) => /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(f || '');
 const linkSeguro = (u) => /^https?:\/\/[^\s]+$/i.test(u || '') ? u : null;
 const dataBR = (iso) => { if (!iso) return ''; const [a, m, d] = String(iso).slice(0, 10).split('-'); return `${d}/${m}/${a}`; };
 const MESES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
@@ -1426,7 +1437,7 @@ function tabAgentes() {
     statusCarga(),
     h('p', {class: 'aviso'}, 'Cada agente cadastra o próprio perfil pela Área do agente e autoriza a publicação. Só aparecem aqui nome, função, território e o que a pessoa escolher mostrar.'),
     all.length ? h('div', {class: 'stackg'}, ...Object.keys(grupos).sort().map((t) => sec(t, null, h('div', {class: 'cards3'}, ...grupos[t].map((d) => h('article', {class: 'card item ag'},
-      h('div', {class: 'av', 'aria-hidden': 'true', text: ((n) => (n[0][0] + (n.length > 1 ? n[n.length - 1][0] : '')).toUpperCase())(d.nome.split(/\s+/).filter(Boolean))}),
+      fotoOk(d.foto) ? h('img', {class: 'av foto', src: d.foto, alt: 'Foto de ' + d.nome}) : h('img', {class: 'av emb', src: EMBLEMA, alt: ''}),
       h('div', null, h('h3', {text: d.nome}), h('p', {class: 'ref-i', text: [d.funcao, d.instituicao].filter(Boolean).join(' · ')}),
         d.municipios ? h('p', {class: 'ref-i', text: 'Municípios: ' + d.municipios}) : null, d.bio ? h('p', {class: 'item-r', text: d.bio}) : null,
         d.contato ? (linkSeguro(d.contato) ? h('a', {href: d.contato, target: '_blank', rel: 'noopener', text: 'Contato'}) : h('p', {class: 'ref-i', text: d.contato})) : null)))))))
@@ -1453,8 +1464,8 @@ const FORM = {
     ['municipio', 'Município', 'mun', 1], ['local', 'Local', 'text', 0, 'Ex.: Escola Municipal…, Câmara Municipal, on-line'], ['resumo', 'O que foi feito', 'textarea', 1],
     ['participantes', 'Número de participantes', 'number', 0], ['link', 'Link de fotos ou relatório (opcional)', 'url', 0]],
   agente: [['nome', 'Nome', 'text', 1], ['funcao', 'Função', 'select', 1, FUNC_AG], ['territorio', 'Território (CRE)', 'select', 1, CRES_MS], ['municipios', 'Municípios onde atua', 'text', 0],
-    ['instituicao', 'Instituição', 'text', 0], ['bio', 'Apresentação curta', 'textarea', 0, 'Formação e o que você faz no Novo Pronacampo'], ['contato', 'Contato público (opcional)', 'text', 0, 'E-mail ou link que pode aparecer no site'],
-    ['consentimento', 'Autorizo a publicação destes dados no site do Centro de Referência.', 'check', 1]]};
+    ['instituicao', 'Instituição', 'text', 0], ['bio', 'Apresentação curta', 'textarea', 0, 'Formação e o que você faz no Novo Pronacampo'], ['foto', 'Foto (opcional)', 'foto', 0], ['contato', 'Contato público (opcional)', 'text', 0, 'E-mail ou link que pode aparecer no site'],
+    ['consentimento', 'Autorizo a publicação destes dados e da minha foto (se enviada) no site do Centro de Referência.', 'check', 1]]};
 
 function tabArea() {
   const box = h('div', {class: 'area', id: 'area'});
@@ -1536,16 +1547,19 @@ function formulario(tipo, item) {
       el = h('select'); const fill = () => { const v = el.value || d.escola || ''; const esc = S.filter((r) => r.municipio === munSel()).map((r) => r.escola).sort();
         el.replaceChildren(new Option(munSel() ? 'Não se aplica / outra escola' : 'Escolha antes o município', ''), ...esc.map((n) => new Option(n, n))); if (v && !esc.includes(v)) el.append(new Option(v, v)); el.value = v; };
       setTimeout(() => { fill(); els.municipio.addEventListener('change', fill); }, 0);
+    } else if (t === 'foto') {
+      el = campoFoto(d[k]);
     } else if (t === 'check') el = h('input', {type: 'checkbox', checked: d[k] === 'sim'});
     else el = h('input', {type: {url: 'url', date: 'date', number: 'number', year: 'number'}[t] || 'text', value: d[k] || '', min: t === 'year' ? '1950' : t === 'number' ? '0' : null, max: t === 'year' ? String(new Date().getFullYear() + 1) : null, placeholder: t === 'url' ? 'https://' : null});
     if (req && t !== 'check') el.required = true;
     els[k] = el;
     if (t === 'check') return h('label', {class: 'fld chk'}, el, h('span', {text: label + (req ? ' *' : '')}));
+    if (t === 'foto') return h('div', {class: 'fld fld-foto'}, h('span', {text: label}), el.box);
     return campo(label + (req ? ' *' : ''), el, t !== 'select' && typeof extra === 'string' ? extra : null);
   });
   const coord = AREA.papel === 'coordenacao';
   const enviar = async (publicar) => {
-    const dados = {}; for (const [k, , t] of FORM[tipo]) dados[k] = t === 'check' ? (els[k].checked ? 'sim' : '') : els[k].value.trim();
+    const dados = {}; for (const [k, , t] of FORM[tipo]) dados[k] = t === 'check' ? (els[k].checked ? 'sim' : '') : t === 'foto' ? els[k].value : els[k].value.trim();
     const r = await chamar('salvar', {tipo, id: item && item.id, dados, publicar});
     if (r.ok) { AREA.msg = ['ok', r.status === 'publicado' ? 'Publicado no site.' : 'Enviado. A coordenação vai revisar e você recebe um aviso por e-mail.']; AREA.view = 'meus'; AREA.tipo = null; AREA.edit = null; AREA.lista = null; CONT.estado = 'novo'; }
     else AREA.msg = ['erro', r.erro];
@@ -1593,7 +1607,7 @@ function viewRevisar() {
   return [h('div', {class: 'toggle'}, ...Object.entries(ST_TXT).map(([k, [l]]) => h('button', {type: 'button', class: 'chip', 'aria-pressed': String(AREA.filtro === k), onclick: () => { AREA.filtro = k; desenharArea(); }}, `${l} (${n(k)})`))),
     lst.length ? h('ul', {class: 'its'}, ...lst.map((it) => {
       const mot = h('input', {type: 'text', placeholder: 'Motivo do ajuste (vai para o autor)', 'aria-label': 'Motivo do ajuste', class: 'mot'});
-      const det = h('details', null, h('summary', {text: 'Ver todos os campos'}), h('dl', {class: 'dl'}, ...FORM[it.tipo].filter(([k]) => it.dados[k]).flatMap(([k, l]) => [h('dt', {text: l.replace(/ \(opcional\)| \*/g, '')}), h('dd', {text: it.dados[k]})])));
+      const det = h('details', null, h('summary', {text: 'Ver todos os campos'}), h('dl', {class: 'dl'}, ...FORM[it.tipo].filter(([k]) => it.dados[k]).flatMap(([k, l, t]) => [h('dt', {text: l.replace(/ \(opcional\)| \*/g, '')}), t === 'foto' ? h('dd', null, fotoOk(it.dados[k]) ? h('img', {class: 'av foto', src: it.dados[k], alt: 'Foto enviada'}) : '—') : h('dd', {text: it.dados[k]})])));
       const li = linhaItem(it, [it.status !== 'publicado' ? h('button', {type: 'button', class: 'btn', onclick: () => decidir(it, 'publicar')}, 'Publicar') : null,
         it.status !== 'recusado' ? h('button', {type: 'button', class: 'pill', onclick: () => { if (!mot.value.trim()) { mot.focus(); mot.classList.add('need'); return; } decidir(it, 'recusar', mot.value); }}, it.status === 'publicado' ? 'Retirar e pedir ajuste' : 'Pedir ajuste') : null,
         h('button', {type: 'button', class: 'pill', onclick: () => editar(it)}, 'Editar'), btnExcluir(it)]);
@@ -1615,6 +1629,35 @@ function viewEquipe() {
     h('b', {text: m.nome || m.email}), h('p', {class: 'ref-i', text: [m.email, m.territorio, m.observacao].filter(Boolean).join(' · ')})),
     h('div', {class: 'acts'}, m.ativo !== 'sim' ? h('button', {type: 'button', class: 'btn', onclick: () => salvar({email: m.email, papel: m.papel, ativo: 'sim'})}, 'Liberar') : null,
       m.ativo !== 'nao' && m.email !== AREA.email ? h('button', {type: 'button', class: 'pill', onclick: () => salvar({email: m.email, papel: m.papel, ativo: 'nao'})}, m.ativo === 'pendente' ? 'Recusar' : 'Bloquear') : null))))];
+}
+
+// Foto do perfil: a pessoa escolhe a imagem; o navegador recorta em quadrado e reduz para 200×200 antes de enviar.
+function campoFoto(atual) {
+  const st0 = {value: fotoOk(atual) ? atual : ''};
+  const prev = h('img', {class: 'av', alt: ''});
+  const inp = h('input', {type: 'file', accept: 'image/jpeg,image/png,image/webp', class: 'sr', 'aria-label': 'Escolher foto'});
+  const rem = h('button', {type: 'button', class: 'pill'}, 'Remover foto');
+  const msg = h('small', {role: 'status'});
+  const mostrar = () => { prev.src = st0.value || EMBLEMA; prev.className = 'av ' + (st0.value ? 'foto' : 'emb'); rem.hidden = !st0.value; };
+  inp.onchange = () => {
+    const f = inp.files && inp.files[0]; if (!f) return;
+    if (!/^image\/(jpeg|png|webp)$/.test(f.type)) { msg.textContent = 'Use uma imagem JPG, PNG ou WebP.'; return; }
+    if (f.size > 15e6) { msg.textContent = 'Imagem muito grande (máximo 15 MB).'; return; }
+    const url = URL.createObjectURL(f), img = new Image();
+    img.onload = () => {
+      const n = Math.min(img.naturalWidth, img.naturalHeight), c = document.createElement('canvas'); c.width = c.height = 200;
+      const ctx = c.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, 200, 200);
+      ctx.drawImage(img, (img.naturalWidth - n) / 2, (img.naturalHeight - n) / 3, n, n, 0, 0, 200, 200);
+      st0.value = c.toDataURL('image/jpeg', 0.82); URL.revokeObjectURL(url); msg.textContent = 'Foto pronta. Ela será enviada junto com o perfil.'; mostrar();
+    };
+    img.onerror = () => { msg.textContent = 'Não foi possível abrir esta imagem.'; URL.revokeObjectURL(url); };
+    img.src = url;
+  };
+  rem.onclick = () => { st0.value = ''; inp.value = ''; msg.textContent = 'Sem foto: o site mostrará a figura do Novo Pronacampo.'; mostrar(); };
+  const escolher = h('label', {class: 'btn'}, inp, 'Escolher foto');
+  st0.box = h('div', {class: 'foto-box'}, prev, h('div', {class: 'acts'}, escolher, rem), h('small', {text: 'Uma foto de rosto, de frente. Sem foto, aparece a figura do Novo Pronacampo.'}), msg);
+  mostrar();
+  return st0;
 }
 
 // ---------- Mapas interativos ----------

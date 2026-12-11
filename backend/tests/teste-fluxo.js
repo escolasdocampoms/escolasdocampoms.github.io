@@ -45,5 +45,12 @@ caso('coordenação publica ação direto', () => {
   const r = post({ acao: 'salvar', token: adm, tipo: 'acao', publicar: true, dados: { titulo: 'Reunião', categoria: 'Reuniões', data_inicio: '2026-12-10', municipio: 'Campo Grande', resumo: 'Planejamento' } });
   assert.strictEqual(r.status, 'publicado'); assert.strictEqual(post({ acao: 'publicos' }).itens.length, 1);
 });
+caso('foto válida é aceita e publicada; inválida é recusada', () => {
+  const ok = 'data:image/jpeg;base64,' + 'A'.repeat(2000);
+  assert(!post({ acao: 'salvar', token: adm, tipo: 'agente', dados: { nome: 'Bia', funcao: 'Agente territorial', territorio: 'X', consentimento: 'sim', foto: 'javascript:alert(1)' } }).ok);
+  assert(!post({ acao: 'salvar', token: adm, tipo: 'agente', dados: { nome: 'Bia', funcao: 'Agente territorial', territorio: 'X', consentimento: 'sim', foto: 'data:image/jpeg;base64,' + 'A'.repeat(50000) } }).ok);
+  const r = post({ acao: 'salvar', token: adm, tipo: 'agente', publicar: true, dados: { nome: 'Bia', funcao: 'Agente territorial', territorio: 'X', consentimento: 'sim', foto: ok } });
+  assert(r.ok); assert(post({ acao: 'publicos' }).itens.some((i) => i.dados.foto === ok));
+});
 caso('sair invalida a sessão', () => { post({ acao: 'sair', token: ag }); assert(!post({ acao: 'eu', token: ag }).ok); });
 console.log(falhas ? falhas + ' falha(s)' : 'todos os testes passaram'); process.exit(falhas ? 1 : 0);

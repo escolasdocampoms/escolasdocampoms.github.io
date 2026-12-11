@@ -32,7 +32,7 @@ var CAMPOS = {
     ['tema', 80, 1], ['link', 500, 0], ['resumo', 3000, 0]],
   acao: [['titulo', 200, 1], ['categoria', 80, 1], ['data_inicio', 10, 1], ['data_fim', 10, 0], ['municipio', 80, 1], ['local', 200, 0],
     ['resumo', 3000, 1], ['participantes', 6, 0], ['link', 500, 0]],
-  agente: [['nome', 120, 1], ['funcao', 80, 1], ['territorio', 120, 1], ['municipios', 400, 0], ['instituicao', 120, 0], ['bio', 1000, 0],
+  agente: [['nome', 120, 1], ['funcao', 80, 1], ['territorio', 120, 1], ['municipios', 400, 0], ['instituicao', 120, 0], ['bio', 1000, 0], ['foto', 40000, 0],
     ['contato', 200, 0], ['consentimento', 3, 1]]
 };
 var NOME_TIPO = { pratica: 'Prática educativa', producao: 'Produção científica', acao: 'Ação no estado', agente: 'Agente do Novo Pronacampo' };
@@ -208,6 +208,12 @@ function salvar_(req, u) {
   if (!CAMPOS[tipo]) return { ok: false, erro: 'Tipo de registro desconhecido.' };
   var entrada = req.dados || {}, d = {}, falta = [];
   CAMPOS[tipo].forEach(function (c) {
+    if (c[0] === 'foto') {
+      var f = String(entrada.foto || '');
+      if (f && (f.length > c[1] || !/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(f))) { falta.push('foto (imagem inválida ou grande demais)'); return; }
+      if (f) d.foto = f;
+      return;
+    }
     var v = texto_(entrada[c[0]], c[1]);
     if (c[0] === 'link' || (c[0] === 'contato' && /^https?:/i.test(v))) {
       if (v && !/^https?:\/\/[^\s]+$/i.test(v)) { falta.push('link (precisa começar com http:// ou https://)'); return; }
