@@ -361,7 +361,10 @@ a.ref-t:hover{text-decoration:underline;color:var(--green-dk)}
 .card.item h3{margin:8px 0 2px}
 .item-m{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .item-r{margin:8px 0;font-size:var(--fs-body);line-height:1.5;white-space:pre-line}
-.card.item.ag{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start}
+.cards-ag{display:grid;grid-template-columns:repeat(auto-fill,minmax(max(min(100%,24rem),calc((100% - 32px) / 3)),1fr));gap:16px}
+.card.item.ag{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:start;padding:22px}
+.card.item.ag .av{width:88px;height:88px}
+.card.item.ag h3{font-size:1.15rem}
 .card.item.ag h3{margin:2px 0 2px}
 .stackg{display:grid;gap:26px}
 .av{width:64px;height:64px;border-radius:50%;flex:none;display:block}
@@ -384,6 +387,7 @@ label.btn:focus-within{outline:2px solid var(--green-dk);outline-offset:2px}
 .area-top p,.area-top h3{margin:0}
 .frm{display:grid;gap:12px;align-content:start}
 .frm h3{margin:0}
+.frm > .cta{justify-self:start}
 .frm.big{max-width:60rem}
 .fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:12px 16px}
 .fld{display:grid;gap:4px;font-size:var(--fs-cap);font-weight:700}
@@ -1436,7 +1440,7 @@ function tabAgentes() {
     pageTop('Agentes do Novo Pronacampo', 'Quem são os agentes do Novo Pronacampo em Mato Grosso do Sul, em que territórios atuam e o que fazem.', 'agente', '+ Cadastrar meu perfil'),
     statusCarga(),
     h('p', {class: 'aviso'}, 'Cada agente cadastra o próprio perfil pela Área do agente e autoriza a publicação. Só aparecem aqui nome, função, território e o que a pessoa escolher mostrar.'),
-    all.length ? h('div', {class: 'stackg'}, ...Object.keys(grupos).sort().map((t) => sec(t, null, h('div', {class: 'cards3'}, ...grupos[t].map((d) => h('article', {class: 'card item ag'},
+    all.length ? h('div', {class: 'stackg'}, ...Object.keys(grupos).sort().map((t) => sec(t, null, h('div', {class: 'cards-ag'}, ...grupos[t].map((d) => h('article', {class: 'card item ag'},
       fotoOk(d.foto) ? h('img', {class: 'av foto', src: d.foto, alt: 'Foto de ' + d.nome}) : h('img', {class: 'av emb', src: EMBLEMA, alt: ''}),
       h('div', null, h('h3', {text: d.nome}), h('p', {class: 'ref-i', text: [d.funcao, d.instituicao].filter(Boolean).join(' · ')}),
         d.municipios ? h('p', {class: 'ref-i', text: 'Municípios: ' + d.municipios}) : null, d.bio ? h('p', {class: 'item-r', text: d.bio}) : null,
