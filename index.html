@@ -318,6 +318,19 @@ body:not([data-page="indicadores"]):not([data-page="mapas"]) .filters{display:no
 .tl b{font-size:var(--fs-body)}.tl span{font-size:var(--fs-cap);color:var(--muted)}
 .org{display:flex;flex-wrap:wrap;gap:10px}
 .org div{flex:1 1 9rem;border-radius:10px;padding:14px;text-align:center;font-weight:800}
+.org2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:860px){.org2{grid-template-columns:minmax(0,1fr)}}
+.org2 div{display:grid;align-content:start;gap:6px;text-align:left;font-weight:400}
+.org2 b{font-weight:800}
+.org2 span{font-size:var(--fs-cap);line-height:1.45}
+.objs{margin:0;padding-left:1.3em;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px;row-gap:8px;grid-auto-flow:column;grid-template-rows:repeat(4,auto);font-size:var(--fs-body);line-height:1.45}
+@media (max-width:860px){.objs{grid-template-columns:minmax(0,1fr);grid-auto-flow:row;grid-template-rows:none}}
+.privs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,26rem),1fr));gap:16px;align-items:start}
+.card.priv{display:block}
+.card.priv h3{margin:0 0 8px}
+.card.priv p,.card.priv li{font-size:var(--fs-body);line-height:1.55}
+.card.priv ul{margin:6px 0;padding-left:1.2em;display:grid;gap:6px}
+.links-rod a{color:inherit;font-weight:700}
 .org div:nth-child(1){background:var(--green-dk);color:#fff}.org div:nth-child(2){background:#DCE8F4;color:#1F4E79}.org div:nth-child(3){background:#FFF1CC;color:#6B4A00}
 .mapgrid{display:grid;grid-template-columns:15rem minmax(0,1fr) 19rem;gap:14px;align-items:start}
 @media (max-width:1200px){.mapgrid{grid-template-columns:14rem minmax(0,1fr)}.mapgrid .det{grid-column:1 / -1}}
@@ -529,7 +542,9 @@ const SECS = [
   ['Análises', [['resultados', 'Resultados', 'Aprovação, reprovação, abandono e distorção idade-série'], ['historico', 'Histórico', 'Evolução de 2016 a 2025'], ['comparar', 'Detalhamento', 'Tabela por CRE, município, distrito e escola'], ['escolas', 'Escolas', 'Lista das escolas e ficha completa'], ['metodo', 'Como ler', 'Glossário, fontes e limitações']]]];
 const SECMAP = Object.fromEntries(SECS.flatMap(([, l]) => l.map((x) => [x[0], x])));
 const ALIAS = {visao: 'gerais', ensino: 'turmas', campo: 'comunidade'};
-const TABS = [...PAGES, ...Object.values(SECMAP), ['area', 'Área do agente']];
+// Aviso de privacidade: pronto, aguardando validação com a UFMS. Mude para true para mostrar a página, o link e a caixa de ciência.
+const PRIVACIDADE_ATIVA = false;
+const TABS = [...PAGES, ...Object.values(SECMAP), ['area', 'Área do agente'], ...(PRIVACIDADE_ATIVA ? [['privacidade', 'Aviso de privacidade']] : [])];
 const pageOf = (k) => SECMAP[k] ? 'indicadores' : k;
 let lastSec = 'gerais';
 const st = {cre: null, mun: null, dist: null, loc: null, rede: null, escola: null, falta: null, faixa: null, etapa: null, tdif: null, q: '', tab: 'inicio', metric: 'escolas', sort: {k: 'escola', d: 1}, csort: {k: 'escolas', d: -1},
@@ -1295,8 +1310,9 @@ function tabInicio() {
   return {nodes: [hero,
     kpis4(kpi('Escolas do campo', fmt(A.n), `em ${fmt(A.municipios)} municípios e 12 CREs`), kpi('Matrículas', fmt(A.mat_bas), 'Censo Escolar 2025'), kpi('Docentes', fmt(A.doc_bas), `${pct(div(A.doc_bas_vinculo_contra, A.doc_bas))} com vínculo temporário`), kpi('Em territórios tradicionais', fmt(loc('Terra indígena') + loc('Assentamento') + loc('Quilombo')), `${fmt(loc('Terra indígena'))} em terra indígena, ${fmt(loc('Assentamento'))} em assentamento, ${fmt(loc('Quilombo'))} em quilombo`)),
     sec('O Centro de Referência', null, g('g2e',
-      card('O que é o Centro de Referência', null, h('p', {style: 'margin:0', text: 'O Centro de Referência em Educação do Campo, das Águas e das Florestas de Mato Grosso do Sul funciona na Universidade Federal de Mato Grosso do Sul (UFMS), no âmbito do Novo Pronacampo, com recursos do Ministério da Educação (SECADI).'})),
-      card('Objetivo do site', null, h('p', {style: 'margin:0', text: 'Reunir indicadores, mapas, práticas educativas e produção científica para apoiar o conhecimento dos territórios e a gestão das escolas do campo de MS.'})))),
+      card('O que é o Centro de Referência', null, h('p', {style: 'margin:0', text: 'O Centro de Referência da Educação do Campo, das Águas e das Florestas de Mato Grosso do Sul integra a estrutura executiva de governança do Novo Pronacampo. Funciona na Universidade Federal de Mato Grosso do Sul (UFMS), com recursos do Ministério da Educação (SECADI).'})),
+      card('Objetivo do site', null, h('p', {style: 'margin:0', text: 'Reunir indicadores, mapas, práticas educativas e produção científica para apoiar o conhecimento dos territórios e a gestão das escolas do campo de MS.'}))),
+      card('Objetivos do Centro', 'Definidos para os Centros de Referência do Novo Pronacampo.', h('ol', {class: 'objs'}, ...['Fortalecer a coordenação federativa do Novo Pronacampo no estado.', 'Produzir e qualificar indicadores de avaliação e monitoramento do Novo Pronacampo no estado.', 'Elaborar instrumentos e estratégias de monitoramento que apoiem as redes municipais e estadual na formulação e gestão de políticas de Educação do Campo, das Águas e das Florestas.', 'Coletar, sistematizar e difundir dados, informações e estudos sobre a modalidade, com análises e recomendações para as políticas públicas de educação no estado.', 'Articular e formar os agentes de governança territorial do Novo Pronacampo.', 'Favorecer o diálogo entre sociedade civil, universidades e órgãos públicos para fortalecer as políticas educacionais da modalidade.', 'Divulgar e debater, com as secretarias estadual e municipais de educação, os marcos normativos da modalidade e sua implementação.', 'Acompanhar a formulação e a implementação dos planos estadual e municipais de educação nas metas e estratégias da Educação do Campo, das Águas e das Florestas.'].map((o) => h('li', {text: o}))))),
     sec('Explore as abas do site', 'Acesse os principais conteúdos e conheça as possibilidades da iniciativa.',
       h('div', {class: 'xgrid'},
         xcard('ind', 'indicadores', 'Indicadores educacionais', `As ${fmt(A.n)} escolas do campo por dimensão do diagnóstico, de 2016 a 2025`),
@@ -1305,12 +1321,15 @@ function tabInicio() {
         xcard('doc', 'producao', 'Produção científica', `${fmt(itensDe('producao').length)} teses, dissertações, livros e artigos sobre a Educação do Campo em MS`),
         xcard('ppl', 'agentes', 'Agentes do Novo Pronacampo', 'Quem são os agentes e em que territórios atuam'),
         xcard('pin', 'acoes', 'Ações no estado', 'Agenda e registro de formação, articulação e acompanhamento nos territórios'))),
-    sec('O Centro em MS', null, g('g2e',
+    sec('O Centro em MS', null,
       card('Linha do tempo da educação no estado', 'Marcos, políticas e iniciativas da Educação do Campo em MS.', h('div', {class: 'tl'},
         h('div', null, h('i'), h('b', {text: '2016'}), h('span', {text: 'Decreto 14.572 organiza as 12 CREs'})),
         h('div', null, h('i'), h('b', {text: '2026'}), h('span', {text: 'TED nº 17599: Centro de Referência de MS na UFMS'})),
         h('div', null, h('i'), h('b', {text: '…'}), h('span', {text: 'Outros marcos a cadastrar'})))),
-      card('Organização do Centro', 'Estrutura e espaços de participação.', h('div', {class: 'org'}, h('div', {text: 'Coordenação executiva'}), h('div', {text: 'Coordenação ampliada'}), h('div', {text: 'Colegiado de base'})))))]};
+      card('Organização do Centro', 'Quem compõe cada instância.', h('div', {class: 'org org2'},
+        h('div', null, h('b', {text: 'Coordenação executiva'}), h('span', {text: 'Agente de formação estadual, agente de governança estadual e coordenador(a) de gestão.'})),
+        h('div', null, h('b', {text: 'Coordenação ampliada'}), h('span', {text: 'Coordenação executiva e representantes da Undime, do Consed, da Andifes e do Conif.'})),
+        h('div', null, h('b', {text: 'Colegiado de base'}), h('span', {text: 'Agentes de governança territorial e coordenadores dos programas de Educação do Campo no estado: Ledoc, Escola da Terra, Pronera e Pedagogia do Campo.'})))))]};
 }
 // ---------- Conteúdo cadastrado pelos agentes (Práticas, Produção, Ações, Agentes) ----------
 // Endereço do Apps Script (App da Web, termina em /exec). Vazio: o site mostra só o conteúdo inicial e a Área do agente fica desativada.
@@ -1334,10 +1353,12 @@ const TIPO_PROD = {tese: 'Tese', dissertacao: 'Dissertação', tcc: 'Trabalho de
 const TIPO_PROD_PL = {tese: 'Teses', dissertacao: 'Dissertações', tcc: 'TCCs', monografia: 'Monografias', livro: 'Livros', capitulo: 'Capítulos', artigo: 'Artigos'};
 const CAT_PRAT = ['Educação básica', 'Educação profissional e tecnológica', 'Educação de jovens e adultos', 'Educação superior', 'Formação continuada'];
 const CAT_ACAO = ['Formação', 'Articulação com territórios e escolas', 'Reuniões', 'Reuniões com instâncias e fórum', 'Monitoramento e avaliação'];
-const FUNC_AG = ['Agente territorial', 'Apoio à pesquisa', 'Coordenação executiva', 'Coordenação ampliada', 'Colegiado de base', 'Apoio administrativo'];
+// Composição do Centro de Referência (documento de governança, dez/2026)
+const FUNC_AG = ['Agente de formação estadual', 'Agente de governança estadual', 'Coordenador(a) de gestão', 'Agente de governança territorial', 'Coordenador(a) de programa (Ledoc, Escola da Terra, Pronera, Pedagogia do Campo)', 'Representante (Undime, Consed, Andifes, Conif)', 'Apoio à pesquisa', 'Apoio administrativo'];
 const TEMAS = [...new Set(['Assentamentos e reforma agrária', 'Currículo e identidade', 'Educação de jovens e adultos', 'Educação escolar indígena', 'Educação quilombola', 'Escolas das águas e Pantanal', 'Escolas multisseriadas', 'Estado da arte', 'Formação de professores', 'Gestão escolar', 'História da educação rural', 'Inclusão e educação especial', 'Juventude camponesa', 'Licenciatura em Educação do Campo', 'Pedagogia da alternância', 'Políticas e programas', 'Pronera', 'Tecnologias na escola do campo', 'Transporte escolar e nucleação', ...SEED.producao.map((p) => p[6])])].sort((a, b) => a.localeCompare(b, 'pt'));
 const MUNS_MS = [...new Set(MALHA.filter((g) => g.tipo === 'municipio').map((g) => g.nome))].sort((a, b) => a.localeCompare(b, 'pt'));
 const CRES_MS = [...new Set(S.map((r) => r.cre))].sort();
+const TERR_AG = ['Mato Grosso do Sul (estadual)', ...CRES_MS];
 const seedItens = () => [
   ...SEED.producao.map(([tipo_prod, titulo, autores, ano, instituicao, programa, tema, link], i) => ({id: 's-p' + i, tipo: 'producao', inicial: true, dados: {tipo_prod, titulo, autores, ano: String(ano), instituicao, programa, tema, link}})),
   ...SEED.acoes.map((d, i) => ({id: 's-a' + i, tipo: 'acao', inicial: true, dados: d}))];
@@ -1469,8 +1490,7 @@ function cardAgente(d) {
     h('div', {class: 'ag2-info'},
       d.instituicao || d.municipios ? h('p', {class: 'ref-i', text: [d.instituicao, d.municipios ? 'Municípios: ' + d.municipios : null].filter(Boolean).join(' · ')}) : null,
       d.bio ? h('p', {class: 'item-r', text: d.bio}) : null,
-      h('div', {class: 'acts'}, d.contato ? (linkSeguro(d.contato) ? h('a', {href: d.contato, target: '_blank', rel: 'noopener', class: 'pill', text: 'Contato'}) : h('span', {class: 'ref-i', text: d.contato})) : null,
-        h('button', {type: 'button', class: 'pill', onclick: () => baixarCard(d)}, 'Baixar card'))));
+      d.contato ? h('div', {class: 'acts'}, linkSeguro(d.contato) ? h('a', {href: d.contato, target: '_blank', rel: 'noopener', class: 'pill', text: 'Contato'}) : h('span', {class: 'ref-i', text: d.contato})) : null));
 }
 // Gera o card em PNG (1024×1536) para redes sociais.
 async function baixarCard(d) {
@@ -1517,7 +1537,7 @@ const FORM = {
   acao: [['titulo', 'Título da ação', 'text', 1], ['categoria', 'Categoria', 'select', 1, CAT_ACAO], ['data_inicio', 'Data', 'date', 1], ['data_fim', 'Data de término (se durou mais de um dia)', 'date', 0],
     ['municipio', 'Município', 'mun', 1], ['local', 'Local', 'text', 0, 'Ex.: Escola Municipal…, Câmara Municipal, on-line'], ['resumo', 'O que foi feito', 'textarea', 1],
     ['participantes', 'Número de participantes', 'number', 0], ['link', 'Link de fotos ou relatório (opcional)', 'url', 0]],
-  agente: [['nome', 'Nome', 'text', 1], ['funcao', 'Função', 'select', 1, FUNC_AG], ['territorio', 'Território (CRE)', 'select', 1, CRES_MS], ['municipios', 'Municípios onde atua', 'text', 0],
+  agente: [['nome', 'Nome', 'text', 1], ['funcao', 'Função', 'select', 1, FUNC_AG], ['territorio', 'Território (CRE)', 'select', 1, TERR_AG], ['municipios', 'Municípios onde atua', 'text', 0],
     ['instituicao', 'Instituição', 'text', 0], ['bio', 'Apresentação curta', 'textarea', 0, 'Formação e o que você faz no Novo Pronacampo'], ['foto', 'Foto (opcional)', 'foto', 0], ['contato', 'Contato público (opcional)', 'text', 0, 'E-mail ou link que pode aparecer no site'],
     ['consentimento', 'Autorizo a publicação destes dados e da minha foto (se enviada) no site do Centro de Referência.', 'check', 1]]};
 
@@ -1564,14 +1584,17 @@ function areaEntrar() {
   areaMsg(), h('button', {type: 'submit', class: 'cta pri', disabled: AREA.ocupado}, AREA.ocupado ? 'Aguarde…' : AREA.etapa === 'email' ? 'Receber código' : 'Entrar'));
   const nome = h('input', {type: 'text', required: true, autocomplete: 'name'}), em = h('input', {type: 'email', required: true, autocomplete: 'email'});
   const func = h('select', {required: true}, new Option('Escolha', ''), ...FUNC_AG.map((f) => new Option(f, f)));
-  const terr = h('select', {required: true}, new Option('Escolha', ''), ...CRES_MS.map((c) => new Option(c, c)));
+  const terr = h('select', {required: true}, new Option('Escolha', ''), ...TERR_AG.map((c) => new Option(c, c)));
+  const li = PRIVACIDADE_ATIVA ? h('input', {type: 'checkbox', required: true}) : null;
   const out = h('p', {class: 'help', role: 'status'});
   const pedir = h('form', {class: 'card frm', onsubmit: async (e) => {
     e.preventDefault(); out.textContent = 'Enviando…';
     const r = await api('pedir_acesso', {nome: nome.value, email: em.value, funcao: func.value, territorio: terr.value});
     out.textContent = r.ok ? r.mensagem : r.erro; if (r.ok) e.target.reset();
   }}, h('h3', {text: 'Ainda não tem acesso?'}), h('p', {class: 'help', text: 'Agentes do Novo Pronacampo e equipes das escolas podem pedir acesso. A coordenação libera e você recebe um aviso por e-mail.'}),
-  campo('Nome', nome), campo('E-mail', em), campo('Função', func), campo('Território (CRE)', terr), h('button', {type: 'submit', class: 'cta sec'}, 'Pedir acesso'), out);
+  campo('Nome', nome), campo('E-mail', em), campo('Função', func), campo('Território (CRE)', terr),
+  li ? h('label', {class: 'fld chk'}, li, h('span', null, 'Li o ', h('a', {href: '#privacidade', text: 'aviso de privacidade'}), ' e concordo com o uso dos meus dados para o acesso à Área do agente. *')) : null,
+  h('button', {type: 'submit', class: 'cta sec'}, 'Pedir acesso'), out);
   return [h('div', {class: 'duo'}, entrar, pedir)];
 }
 function areaLogado() {
@@ -1622,7 +1645,7 @@ function formulario(tipo, item) {
   const form = h('form', {class: 'card frm big', onsubmit: (e) => { e.preventDefault(); enviar(false); }},
     h('div', {class: 'area-top'}, h('h3', {text: (item ? 'Editar: ' : 'Novo registro: ') + NOME_TIPO[tipo]}), h('button', {type: 'button', class: 'lnk', onclick: () => { AREA.tipo = null; AREA.edit = null; AREA.msg = null; if (item) AREA.view = 'meus'; desenharArea(); }}, '← voltar')),
     item && item.observacao ? h('p', {class: 'msg erro', text: 'Ajuste pedido pela coordenação: ' + item.observacao}) : null,
-    h('div', {class: 'fgrid'}, ...fields), h('p', {class: 'help', text: '* campos obrigatórios. Não inclua dados pessoais de alunos (nome, CPF, endereço).'}),
+    h('div', {class: 'fgrid'}, ...fields), h('p', {class: 'help'}, '* campos obrigatórios. Não inclua dados pessoais de alunos (nome, CPF, endereço).', PRIVACIDADE_ATIVA ? [' Veja o ', h('a', {href: '#privacidade', text: 'aviso de privacidade'}), '.'] : null),
     h('div', {class: 'acts'}, h('button', {type: 'submit', class: 'cta pri', disabled: AREA.ocupado}, AREA.ocupado ? 'Enviando…' : coord ? 'Salvar como pendente' : 'Enviar para revisão'),
       coord ? h('button', {type: 'button', class: 'cta sec', disabled: AREA.ocupado, onclick: (e) => { if (e.target.closest('form').reportValidity()) enviar(true); }}, 'Salvar e publicar') : null));
   return form;
@@ -1651,7 +1674,7 @@ function btnExcluir(it) {
 function viewMeus() {
   if (carregarLista('meus') || AREA.lista === 'carregando') return h('p', {class: 'help', text: 'Carregando…'});
   if (!AREA.lista.length) return h('div', {class: 'vazio'}, h('p', {text: 'Você ainda não enviou nenhum registro.'}), h('button', {type: 'button', class: 'cta sec', onclick: () => { AREA.view = 'novo'; desenharArea(); }}, 'Fazer o primeiro registro'));
-  return h('ul', {class: 'its'}, ...AREA.lista.slice().reverse().map((it) => linhaItem(it, [h('button', {type: 'button', class: 'btn', onclick: () => editar(it)}, 'Editar'), it.status !== 'publicado' || AREA.papel === 'coordenacao' ? btnExcluir(it) : null])));
+  return h('ul', {class: 'its'}, ...AREA.lista.slice().reverse().map((it) => linhaItem(it, [h('button', {type: 'button', class: 'btn', onclick: () => editar(it)}, 'Editar'), it.tipo === 'agente' ? h('button', {type: 'button', class: 'pill', onclick: () => baixarCard(it.dados)}, 'Baixar meu card') : null, it.status !== 'publicado' || AREA.papel === 'coordenacao' ? btnExcluir(it) : null])));
 }
 function viewRevisar() {
   if (carregarLista('pendentes') || AREA.lista === 'carregando') return h('p', {class: 'help', text: 'Carregando…'});
@@ -1712,6 +1735,31 @@ function campoFoto(atual) {
   st0.box = h('div', {class: 'foto-box'}, prev, h('div', {class: 'acts'}, escolher, rem), h('small', {text: 'Uma foto de rosto, de frente. Sem foto, aparece a figura do Novo Pronacampo.'}), msg);
   mostrar();
   return st0;
+}
+
+// ---------- Aviso de privacidade ----------
+function tabPrivacidade() {
+  const item = (t, ...p) => h('section', {class: 'card priv'}, h('h3', {text: t}), ...p);
+  const ul = (...l) => h('ul', null, ...l.map((x) => h('li', null, ...[].concat(x))));
+  return {nodes: [h('div', {class: 'phead'}, h('h1', {text: 'Aviso de privacidade'}), h('p', {text: 'Como o site do Centro de Referência trata os dados pessoais, conforme a Lei Geral de Proteção de Dados Pessoais (Lei nº 13.709/2018). Atualizado em 11 de dezembro de 2026.'})),
+    h('div', {class: 'privs'},
+      item('Quem trata os dados', h('p', null, 'A Universidade Federal de Mato Grosso do Sul (UFMS), por meio do Centro de Referência em Educação do Campo, das Águas e das Florestas de Mato Grosso do Sul, no âmbito do Novo Pronacampo (Ministério da Educação – SECADI, TED nº 17599).')),
+      item('Quem só visita o site', h('p', null, 'As páginas de indicadores, mapas, práticas, produção científica, agentes e ações podem ser consultadas sem cadastro. O site não usa cookies de publicidade nem ferramentas de rastreamento ou de estatística de acesso. Os dados das escolas vêm do Censo Escolar (INEP) e são públicos e agregados; não há dados de alunos identificados.'),
+        h('p', null, 'O site é hospedado no GitHub Pages, que, como todo servidor, registra dados técnicos de acesso (como o endereço IP) para segurança e funcionamento.')),
+      item('Quem usa a Área do agente', h('p', null, 'Coletamos apenas o necessário:'),
+        ul([B('Pedido de acesso e login: '), 'nome, e-mail, função e território. O e-mail serve para enviar o código de acesso e os avisos de revisão.'],
+          [B('Perfil de agente (opcional): '), 'nome, função, território, municípios, instituição, apresentação, contato e foto, escolhidos pela própria pessoa e publicados só com a sua autorização.'],
+          [B('Práticas, produções e ações: '), 'o conteúdo enviado e o nome e e-mail de quem enviou. O nome e o e-mail de quem enviou não aparecem no site.'],
+          [B('Registro de uso: '), 'data, e-mail e ação realizada (envio, revisão, login), para segurança.']),
+        h('p', null, 'Não pedimos CPF, endereço ou dados de alunos. Os formulários orientam a não incluir dados pessoais de estudantes.')),
+      item('Para que usamos', ul('Dar acesso à Área do agente e confirmar a identidade por código enviado ao e-mail.', 'Revisar e publicar práticas, produções, ações e perfis no site.', 'Divulgar quem são os agentes do Novo Pronacampo em MS e o que o Centro faz.'),
+        h('p', null, 'Base legal: execução de políticas públicas pela administração pública (LGPD, art. 7º, III) e, para o perfil público e a foto, o consentimento da pessoa (art. 7º, I).')),
+      item('Onde ficam e com quem são compartilhados', h('p', null, 'Os dados ficam numa planilha da conta institucional da UFMS no Google, acessada por um serviço da própria conta (Google Apps Script). Só a coordenação do Centro vê os dados de cadastro. Os dados não são vendidos nem cedidos a terceiros. O que está publicado no site é público.')),
+      item('Por quanto tempo', ul('Código de acesso: 10 minutos. Sessão de login: até 60 dias.', 'Cadastro e perfil: enquanto a pessoa participar do Centro ou até pedir a exclusão.', 'Registros publicados: enquanto fizerem parte do acervo do Centro; podem ser retirados a pedido de quem enviou.')),
+      item('Seus direitos', h('p', null, 'Você pode, a qualquer momento: confirmar se tratamos seus dados, acessá-los, corrigi-los, pedir a exclusão, retirar a autorização de publicação do perfil e da foto e pedir informações sobre o uso (LGPD, art. 18). Correções do próprio perfil podem ser feitas na Área do agente; os demais pedidos, pelos contatos abaixo.')),
+      item('Contato', ul([B('Coordenação do Centro de Referência: '), 'pela Área do agente ou pelos canais do Centro.'],
+          [B('Encarregado pelo tratamento de dados pessoais da UFMS: '), h('a', {href: 'mailto:encarregado.lgpd@ufms.br', text: 'encarregado.lgpd@ufms.br'}), ' · ', h('a', {href: 'https://lgpd.ufms.br', target: '_blank', rel: 'noopener', text: 'lgpd.ufms.br'})],
+          [B('Autoridade Nacional de Proteção de Dados (ANPD): '), h('a', {href: 'https://www.gov.br/anpd/pt-br', target: '_blank', rel: 'noopener', text: 'gov.br/anpd'})])))]};
 }
 
 // ---------- Mapas interativos ----------
@@ -1779,10 +1827,10 @@ function tabMetodo() {
 function render() {
   drawTabs(); drawFilters();
   const rows = P(), a = agg(rows);
-  const fn = {inicio: tabInicio, mapas: tabMapas, praticas: tabPraticas, producao: tabProducao, agentes: tabAgentes, acoes: tabAcoes, area: tabArea,
+  const fn = {inicio: tabInicio, mapas: tabMapas, praticas: tabPraticas, producao: tabProducao, agentes: tabAgentes, acoes: tabAcoes, area: tabArea, privacidade: tabPrivacidade,
     gerais: secGerais, funcionamento: secFuncionamento, servicos: secServicos, infra: secInfra, salas: secSalas, equip: secEquip, alunos: secAlunos, docentes: secDocentes, turmas: secTurmas, gestores: secGestores, projetos: secProjetos, comunidade: secComunidade,
     resultados: wrapSec('resultados', tabResultados), historico: wrapSec('historico', tabHistorico), comparar: wrapSec('comparar', tabComparar), escolas: wrapSec('escolas', tabEscolas), metodo: wrapSec('metodo', tabMetodo)}[st.tab];
-  const r = rows.length || ['inicio', 'praticas', 'producao', 'agentes', 'acoes', 'area', 'escolas', 'metodo', 'comparar', 'historico', 'funcionamento', 'mapas'].includes(st.tab) ? fn(rows, a) : {nodes: [SECMAP[st.tab] ? phead(st.tab) : null, h('p', {class: 'empty', text: 'Nenhuma escola do campo com esses filtros. Tire algum filtro no topo.'})].filter(Boolean)};
+  const r = rows.length || ['inicio', 'praticas', 'producao', 'agentes', 'acoes', 'area', 'privacidade', 'escolas', 'metodo', 'comparar', 'historico', 'funcionamento', 'mapas'].includes(st.tab) ? fn(rows, a) : {nodes: [SECMAP[st.tab] ? phead(st.tab) : null, h('p', {class: 'empty', text: 'Nenhuma escola do campo com esses filtros. Tire algum filtro no topo.'})].filter(Boolean)};
   document.getElementById('main').replaceChildren(...r.nodes.filter((n) => n != null && n !== false));
   if (r.after) r.after();
   snapTop();
