@@ -321,9 +321,10 @@ body:not([data-page="indicadores"]):not([data-page="mapas"]) .filters{display:no
 .tl b{font-size:var(--fs-body)}.tl span{font-size:var(--fs-cap);color:var(--muted)}
 .org{display:flex;flex-wrap:wrap;gap:10px}
 .org div{flex:1 1 9rem;border-radius:10px;padding:14px;text-align:center;font-weight:800}
-.org2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.org2 div:nth-child(4){background:#F3EDE4;color:#1D1D1B}.org2 div:nth-child(5){background:#F3EDE4;color:#1D1D1B}.org2 div:nth-child(6){background:#1D1D1B;color:#fff}
-@media (max-width:860px){.org2{grid-template-columns:minmax(0,1fr)}}
+.org2{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.org2>div{grid-column:span 2}.org2>div:nth-child(n+4){grid-column:span 3}
+.org2 div:nth-child(4){background:#F3EDE4;color:#1D1D1B}.org2 div:nth-child(5){background:#F3EDE4;color:#1D1D1B}
+@media (max-width:860px){.org2{grid-template-columns:minmax(0,1fr)}.org2>div,.org2>div:nth-child(n+4){grid-column:auto}}
 .org2 div{display:grid;align-content:start;gap:6px;text-align:left;font-weight:400}
 .org2 b{font-weight:800}
 .org2 span{font-size:var(--fs-cap);line-height:1.45}
@@ -1364,8 +1365,7 @@ function tabInicio() {
         h('div', null, h('b', {text: 'Coordenação ampliada'}), h('span', {text: 'Coordenação executiva e representantes da Undime, do Consed, da Andifes e do Conif.'})),
         h('div', null, h('b', {text: 'Colegiado de base'}), h('span', {text: 'Agentes de governança territorial e coordenadores dos programas de Educação do Campo no estado: Ledoc, Escola da Terra, Pronera e Pedagogia do Campo.'})),
         h('div', null, h('b', {text: 'Comitê Estadual de Educação do Campo'}), h('span', {text: 'Instância com a qual o Centro de Referência se articula no estado.'})),
-        h('div', null, h('b', {text: 'Comitês Municipais de Educação do Campo'}), h('span', {text: 'Instâncias com as quais os agentes de governança territorial se articulam nos municípios.'})),
-        h('div', null, h('b', {text: '1.118 bolsas de governança'}), h('span', {text: 'Previstas no país para a rede de governança do Novo Pronacampo.'})))))]};
+        h('div', null, h('b', {text: 'Comitês Municipais de Educação do Campo'}), h('span', {text: 'Instâncias com as quais os agentes de governança territorial se articulam nos municípios.'})))))]};
 }
 // ---------- Conteúdo cadastrado pelos agentes (Práticas, Produção, Ações, Agentes) ----------
 // Endereço do Apps Script (App da Web, termina em /exec). Vazio: o site mostra só o conteúdo inicial e a Área do agente fica desativada.
